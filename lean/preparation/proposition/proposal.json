@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d>2$ be a prime power and $m\\ge 1$ an integer. Set $D=d^m$, $L=(D-1)/(d-1)$, and $n=(D+1)L=(d^{2m}-1)/(d-1)$. Use the alphabet $[d]=\\{0,\\ldots,d-1\\}$.",
+      "id": "admissible-dimensions",
+      "lean_fragment": "  ∀ d m : ℕ, 2 < d → 0 < m →\n    (∃ p e : ℕ, Nat.Prime p ∧ 0 < e ∧ d = p ^ e) →\n    let D := d ^ m\n    let L := (D - 1) / (d - 1)\n    let n := (D + 1) * L\n    let rank := d ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any complete family of $D+1$ mutually unbiased orthonormal bases $(u_{b,k})_{k=1}^D$ of $\\mathbb C^D$. Thus $|\\langle u_{b,k},u_{c,\\ell}\\rangle|^2=1/D$ whenever $b\\ne c$. Fix any $L$-by-$D$ orthogonal array $M$ over $[d]$ with $d^{m-1}$ occurrences of each symbol in each row. In any two distinct rows, each ordered pair of symbols occurs in $d^{m-2}$ columns when $m\\ge2$. For $m=1$ the array has one row, so the condition on pairs of rows is vacuous. Use the same array in every basis. For each $b,r,j$, the projection for outcome $j$ in measurement setting $(b,r)$ is",
+      "id": "complete-mutually-unbiased-bases",
+      "lean_fragment": "    ∀ (basis : Fin (D + 1) → Matrix (Fin D) (Fin D) ℂ)\n      (array : Fin L → Fin D → Fin d),\n      (∀ b : Fin (D + 1), ∀ k l : Fin D,\n        (∑ x : Fin D, star (basis b x k) * basis b x l) =\n          (if k = l then 1 else 0)) →\n      (∀ b c : Fin (D + 1), b ≠ c → ∀ k l : Fin D,\n        Complex.normSq (∑ x : Fin D, star (basis b x k) * basis c x l) =\n          1 / (D : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any complete family of $D+1$ mutually unbiased orthonormal bases $(u_{b,k})_{k=1}^D$ of $\\mathbb C^D$. Thus $|\\langle u_{b,k},u_{c,\\ell}\\rangle|^2=1/D$ whenever $b\\ne c$. Fix any $L$-by-$D$ orthogonal array $M$ over $[d]$ with $d^{m-1}$ occurrences of each symbol in each row. In any two distinct rows, each ordered pair of symbols occurs in $d^{m-2}$ columns when $m\\ge2$. For $m=1$ the array has one row, so the condition on pairs of rows is vacuous. Use the same array in every basis. For each $b,r,j$, the projection for outcome $j$ in measurement setting $(b,r)$ is",
+      "id": "orthogonal-array",
+      "lean_fragment": "      (∀ r : Fin L, ∀ j : Fin d,\n        (∑ k : Fin D, if array r k = j then (1 : ℕ) else 0) = rank) →\n      (∀ r s : Fin L, r ≠ s → ∀ j l : Fin d,\n        (∑ k : Fin D, if array r k = j ∧ array s k = l then (1 : ℕ) else 0) =\n          d ^ (m - 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any complete family of $D+1$ mutually unbiased orthonormal bases $(u_{b,k})_{k=1}^D$ of $\\mathbb C^D$. Thus $|\\langle u_{b,k},u_{c,\\ell}\\rangle|^2=1/D$ whenever $b\\ne c$. Fix any $L$-by-$D$ orthogonal array $M$ over $[d]$ with $d^{m-1}$ occurrences of each symbol in each row. In any two distinct rows, each ordered pair of symbols occurs in $d^{m-2}$ columns when $m\\ge2$. For $m=1$ the array has one row, so the condition on pairs of rows is vacuous. Use the same array in every basis. For each $b,r,j$, the projection for outcome $j$ in measurement setting $(b,r)$ is\n$$P_{b,r,j}=\\sum_{k:\\,M_{r,k}=j}u_{b,k}u_{b,k}^{*}.$$\nUse all $n$ such settings. The encoding sends a single state on $\\mathbb C^D$ and uses neither shared randomness nor shared entanglement.",
+      "id": "measurement-projectors",
+      "lean_fragment": "      let projector : Fin (D + 1) → Fin L → Fin d → Matrix (Fin D) (Fin D) ℂ :=\n        fun b r j x y =>\n          ∑ k : Fin D, if array r k = j then basis b x k * star (basis b y k) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each word $a=(a_{b,r})\\in[d]^{(D+1)\\times L}$ and real scale $K>0$, define the encoding matrix\n$$R_a=\\frac{1}{n d^{m-1}}\\sum_{b=1}^{D+1}\\sum_{r=1}^{L}P_{b,r,a_{b,r}},\\qquad\n\\rho_a(K)=\\frac{I_D}{D}+K\\left(R_a-\\frac{I_D}{D}\\right).$$\nUse the same $K$ for every word and call $K$ admissible when $\\rho_a(K)$ is positive semidefinite for every $a$. These matrices have trace one. Write $i=(b,r)$ for a setting. For each subset $S$ of at least two settings and each residue $J\\in[d]$, the uniform average of $\\rho_a(K)$ over all words satisfying $\\sum_{i\\in S}a_i\\equiv J\\pmod d$ is $I_D/D$. Thus the encoding is parity-oblivious in Liabøtrø’s sense. Each wrong outcome has probability $(1-K/n)/d<1/d$, and the worst-case probability of a correct outcome, over all words and settings, is",
+      "id": "radial-admissibility",
+      "lean_fragment": "      let center : Matrix (Fin D) (Fin D) ℂ :=\n        fun x y => if x = y then 1 / (D : ℂ) else 0\n      let meanState : ((Fin (D + 1) × Fin L) → Fin d) → Matrix (Fin D) (Fin D) ℂ :=\n        fun a x y =>\n          (∑ i : Fin (D + 1) × Fin L, projector i.1 i.2 (a i) x y) / ((n * rank : ℕ) : ℂ)\n      let baseline : ℝ :=\n        max 1 (Real.sqrt ((n : ℝ) / (((d - 1 : ℕ) : ℝ) * ((D - 1 : ℕ) : ℝ))))\n      ∀ K : ℝ, 0 < K →\n        (∀ (a : (Fin (D + 1) × Fin L) → Fin d) (v : Fin D → ℂ),\n          0 ≤ (∑ x : Fin D, ∑ y : Fin D,\n            star (v x) * (center x y + (K : ℂ) * (meanState a x y - center x y)) * v y).re) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The better of the average-state and insphere constructions gives the baseline scale\n$$K_0=\\max\\left\\{1,\\sqrt{\\frac{n}{(d-1)(D-1)}}\\right\\}.$$",
+      "id": "average-state-and-insphere-baseline",
+      "lean_fragment": "      let baseline : ℝ :=\n        max 1 (Real.sqrt ((n : ℝ) / (((d - 1 : ℕ) : ℝ) * ((D - 1 : ℕ) : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p(K)=\\min_{a,b,r}\\operatorname{Tr}\\bigl(\\rho_a(K)P_{b,r,a_{b,r}}\\bigr)=\\frac{1+K(d-1)/n}{d}.$$\n\nThe better of the average-state and insphere constructions gives the baseline scale\n$$K_0=\\max\\left\\{1,\\sqrt{\\frac{n}{(d-1)(D-1)}}\\right\\}.$$\nFor every allowed $d,m$ and every fixed choice of the bases and array, is $p(K_0)$ optimal under radial scaling? In terms of the scale, must every admissible $K$ satisfy $K\\le K_0$?",
+      "id": "universal-upper-bound",
+      "lean_fragment": "      let baseline : ℝ :=\n        max 1 (Real.sqrt ((n : ℝ) / (((d - 1 : ℕ) : ℝ) * ((D - 1 : ℕ) : ℝ))))\n      ∀ K : ℝ, 0 < K →\n        (∀ (a : (Fin (D + 1) × Fin L) → Fin d) (v : Fin D → ℂ),\n          0 ≤ (∑ x : Fin D, ∑ y : Fin D,\n            star (v x) * (center x y + (K : ℂ) * (meanState a x y - center x y)) * v y).re) →\n        K ≤ baseline",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e53eca50697055bfc3a5e6c8ca961b0e331967f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the better of the mean state and inscribed ball constructions with every admissible common radial scale. Success grows strictly with the scale for the fixed decoding measurements.",
+      "credit": "O. Liabøtrø introduced the measurement construction and posed the maximal length question in Discussion and Outlook. The paper also reports finite numerical observations for larger alphabets.",
+      "motivation": "Liabøtrø found no improvement of the encoding states in the nonbinary maximal length examples within reach of exhaustive search and asked whether that pattern holds in general.",
+      "statement": "For each word $a=(a_{b,r})\\in[d]^{(D+1)\\times L}$ and real scale $K>0$, define the encoding matrix\n$$R_a=\\frac{1}{n d^{m-1}}\\sum_{b=1}^{D+1}\\sum_{r=1}^{L}P_{b,r,a_{b,r}},\\qquad\n\\rho_a(K)=\\frac{I_D}{D}+K\\left(R_a-\\frac{I_D}{D}\\right).$$\nUse the same $K$ for every word and call $K$ admissible when $\\rho_a(K)$ is positive semidefinite for every $a$. These matrices have trace one. Write $i=(b,r)$ for a setting. For each subset $S$ of at least two settings and each residue $J\\in[d]$, the uniform average of $\\rho_a(K)$ over all words satisfying $\\sum_{i\\in S}a_i\\equiv J\\pmod d$ is $I_D/D$. Thus the encoding is parity-oblivious in Liabøtrø’s sense. Each wrong outcome has probability $(1-K/n)/d<1/d$, and the worst-case probability of a correct outcome, over all words and settings, is\n$$p(K)=\\min_{a,b,r}\\operatorname{Tr}\\bigl(\\rho_a(K)P_{b,r,a_{b,r}}\\bigr)=\\frac{1+K(d-1)/n}{d}.$$\n\nThe better of the average-state and insphere constructions gives the baseline scale\n$$K_0=\\max\\left\\{1,\\sqrt{\\frac{n}{(d-1)(D-1)}}\\right\\}.$$\nFor every allowed $d,m$ and every fixed choice of the bases and array, is $p(K_0)$ optimal under radial scaling? In terms of the scale, must every admissible $K$ satisfy $K\\le K_0$?",
+      "title": "Can radial scaling improve Liabøtrø’s nonbinary maximal-length quantum random access codes?"
+    },
+    "zh": {
+      "contribution": "形式化将平均态与内切球构造中较优的基准与所有可行的公共径向缩放比较。在固定解码测量下，最坏情形成功概率随缩放因子严格增加。",
+      "credit": "O. Liabøtrø 给出了测量构造，在讨论与展望中提出最大长度问题，并报告了较大字母表的有限数值观察。",
+      "motivation": "Liabøtrø 在能够穷举的非二元最大长度实例中没有找到编码态改进，并追问这一现象是否普遍成立。",
+      "statement": "对每个输入词 $a=(a_{b,r})\\in[d]^{(D+1)\\times L}$ 及正实数缩放因子 $K>0$，定义编码矩阵\n$$R_a=\\frac{1}{n d^{m-1}}\\sum_{b=1}^{D+1}\\sum_{r=1}^{L}P_{b,r,a_{b,r}},\\qquad\n\\rho_a(K)=\\frac{I_D}{D}+K\\left(R_a-\\frac{I_D}{D}\\right).$$\n所有输入词共用同一个 $K$。若对每个 $a$，$\\rho_a(K)$ 均为半正定矩阵，则称 $K$ 可行。这些矩阵的迹均为一。以 $i=(b,r)$ 表示测量设置。对每个至少含两个设置的子集 $S$ 和每个余数 $J\\in[d]$，对满足 $\\sum_{i\\in S}a_i\\equiv J\\pmod d$ 的全部输入词均匀平均，所得的 $\\rho_a(K)$ 平均值均为 $I_D/D$。因此，编码满足 Liabøtrø 定义的奇偶无知性。每个错误结果的概率为 $(1-K/n)/d<1/d$。在所有输入词和测量设置上，正确结果的最坏情形成功概率为\n$$p(K)=\\min_{a,b,r}\\operatorname{Tr}\\bigl(\\rho_a(K)P_{b,r,a_{b,r}}\\bigr)=\\frac{1+K(d-1)/n}{d}.$$\n\n取平均态构造和内切球构造中成功概率较高者，得到基准缩放因子\n$$K_0=\\max\\left\\{1,\\sqrt{\\frac{n}{(d-1)(D-1)}}\\right\\}.$$\n对于所有允许的 $d,m$，以及每一种固定的基族和阵列选择，$p(K_0)$ 是否为径向缩放所能达到的最优成功概率？换言之，是否所有可行的 $K$ 均满足 $K\\le K_0$？",
+      "title": "径向缩放能否改进 Liabøtrø 的非二元最大长度量子随机存取码？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221322-8A9A-RadialScalingOfMaximalLengthQuantumRandomAccessCodes",
+  "review_scope": {
+    "boundary_cases": "Transmission length one yields a single balanced array row. An admissible state can be singular. Both baseline choices are included even when their success probabilities coincide.",
+    "correspondence": {
+      "conclusion": "The universal upper bound on that scale is equivalent to optimality of the baseline success probability in the stated family because each correct-outcome probability increases strictly with the scale.",
+      "correspondence": "The matrix formula for the projectors, the normalized mean, the centered rescaling, and the complex quadratic form agree with the construction in the source. The success and parity formulas are consequences of those definitions and hypotheses.",
+      "definitions": "Section Seven B builds the measurements by using each row of one orthogonal array in each basis of a complete mutually unbiased family. Section Seven C defines the centered scaling and supplies the two baselines.",
+      "hypotheses": "The Lean statement requires a nonbinary prime-power alphabet, positive transmission length, a complete basis family and an array with the required frequencies, and positive semidefiniteness for every word at one common positive scale.",
+      "reviewer": "site-review-egDcGkSxiLMmuhUzSInWLrr2f3jcjCgHU-PrQwsdrQE",
+      "scope": "The question concerns a maximal number of settings and the fixed-measurement radial family, quantified over choices of the complete bases and shared array. The paper also discusses other measurement constructions and codes of smaller length as separate directions.",
+      "source_statement": "Section Eleven on page thirteen asks whether encoding states can be improved for nonbinary codes of maximal length in general. Section Seven C specifies the common radial variation of the encoding."
+    },
+    "dependencies": "The target imports Mathlib and defines its own matrices and conditions. The correspondence uses the projector overlaps, the radius and success formulas, and the parity calculation from Sections Seven and Eight.",
+    "domains": "Alphabet sizes and lengths are natural numbers, words assign an alphabet symbol to each basis and row pair, projected states are complex matrices, and scales and their upper bound are real.",
+    "nonvacuity": "Complete mutually unbiased basis families and the required arrays exist for the prime-power parameters used by the paper. Scale one is admissible for any such choices.",
+    "preparer": "site-publication-7e53eca50697055bfc3a5e6c8ca961b0e331967f",
+    "reviewer": "site-review-egDcGkSxiLMmuhUzSInWLrr2f3jcjCgHU-PrQwsdrQE",
+    "source_sha256": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d",
+    "target_digest": "fbecfd9b91b2aa72cb1dca964e1e6c650b96b6eedd2cb3d5f11e2313ed35d842"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "O. Liabøtrø"
+    ],
+    "locator": "Section Eleven, printed page thirteen, the paragraph discussing maximal-length codes for larger alphabets near the end of Discussion and Outlook.",
+    "path": "README.md",
+    "prior_credit": "Liabøtrø posed the general maximal-length improvement question and reported finite numerical observations in Section Nine, subsection C.",
+    "revision": "7e53eca50697055bfc3a5e6c8ca961b0e331967f",
+    "sha256": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d"
+  },
+  "source_digest": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d",
+  "sources": {
+    "README.md": {
+      "sha256": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ d m : ℕ, 2 < d → 0 < m →\n    (∃ p e : ℕ, Nat.Prime p ∧ 0 < e ∧ d = p ^ e) →\n    let D := d ^ m\n    let L := (D - 1) / (d - 1)\n    let n := (D + 1) * L\n    let rank := d ^ (m - 1)\n    ∀ (basis : Fin (D + 1) → Matrix (Fin D) (Fin D) ℂ)\n      (array : Fin L → Fin D → Fin d),\n      (∀ b : Fin (D + 1), ∀ k l : Fin D,\n        (∑ x : Fin D, star (basis b x k) * basis b x l) =\n          (if k = l then 1 else 0)) →\n      (∀ b c : Fin (D + 1), b ≠ c → ∀ k l : Fin D,\n        Complex.normSq (∑ x : Fin D, star (basis b x k) * basis c x l) =\n          1 / (D : ℝ)) →\n      (∀ r : Fin L, ∀ j : Fin d,\n        (∑ k : Fin D, if array r k = j then (1 : ℕ) else 0) = rank) →\n      (∀ r s : Fin L, r ≠ s → ∀ j l : Fin d,\n        (∑ k : Fin D, if array r k = j ∧ array s k = l then (1 : ℕ) else 0) =\n          d ^ (m - 2)) →\n      let projector : Fin (D + 1) → Fin L → Fin d → Matrix (Fin D) (Fin D) ℂ :=\n        fun b r j x y =>\n          ∑ k : Fin D, if array r k = j then basis b x k * star (basis b y k) else 0\n      let center : Matrix (Fin D) (Fin D) ℂ :=\n        fun x y => if x = y then 1 / (D : ℂ) else 0\n      let meanState : ((Fin (D + 1) × Fin L) → Fin d) → Matrix (Fin D) (Fin D) ℂ :=\n        fun a x y =>\n          (∑ i : Fin (D + 1) × Fin L, projector i.1 i.2 (a i) x y) / ((n * rank : ℕ) : ℂ)\n      let baseline : ℝ :=\n        max 1 (Real.sqrt ((n : ℝ) / (((d - 1 : ℕ) : ℝ) * ((D - 1 : ℕ) : ℝ))))\n      ∀ K : ℝ, 0 < K →\n        (∀ (a : (Fin (D + 1) × Fin L) → Fin d) (v : Fin D → ℂ),\n          0 ≤ (∑ x : Fin D, ∑ y : Fin D,\n            star (v x) * (center x y + (K : ℂ) * (meanState a x y - center x y)) * v y).re) →\n        K ≤ baseline\n",
+    "state": "preparing",
+    "target_digest": "fbecfd9b91b2aa72cb1dca964e1e6c650b96b6eedd2cb3d5f11e2313ed35d842"
+  },
+  "target_id": "proposition"
+}

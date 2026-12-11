@@ -24,6 +24,30 @@
           "value": "判定在最大长度构造中，径向缩放能否提高基准最坏情形成功概率。"
         }
       },
+      "review": {
+        "boundary_cases": "Transmission length one yields a single balanced array row. An admissible state can be singular. Both baseline choices are included even when their success probabilities coincide.",
+        "correspondence": {
+          "conclusion": "The universal upper bound on that scale is equivalent to optimality of the baseline success probability in the stated family because each correct-outcome probability increases strictly with the scale.",
+          "correspondence": "The matrix formula for the projectors, the normalized mean, the centered rescaling, and the complex quadratic form agree with the construction in the source. The success and parity formulas are consequences of those definitions and hypotheses.",
+          "definitions": "Section Seven B builds the measurements by using each row of one orthogonal array in each basis of a complete mutually unbiased family. Section Seven C defines the centered scaling and supplies the two baselines.",
+          "hypotheses": "The Lean statement requires a nonbinary prime-power alphabet, positive transmission length, a complete basis family and an array with the required frequencies, and positive semidefiniteness for every word at one common positive scale.",
+          "reviewer": "site-review-egDcGkSxiLMmuhUzSInWLrr2f3jcjCgHU-PrQwsdrQE",
+          "scope": "The question concerns a maximal number of settings and the fixed-measurement radial family, quantified over choices of the complete bases and shared array. The paper also discusses other measurement constructions and codes of smaller length as separate directions.",
+          "source_statement": "Section Eleven on page thirteen asks whether encoding states can be improved for nonbinary codes of maximal length in general. Section Seven C specifies the common radial variation of the encoding."
+        },
+        "dependencies": "The target imports Mathlib and defines its own matrices and conditions. The correspondence uses the projector overlaps, the radius and success formulas, and the parity calculation from Sections Seven and Eight.",
+        "domains": "Alphabet sizes and lengths are natural numbers, words assign an alphabet symbol to each basis and row pair, projected states are complex matrices, and scales and their upper bound are real.",
+        "evidence": {
+          "audit_sha256": "95c48f8d66815c450c2cad3a0440845804ad60a22edd30a220ca47a2fb70017e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dd3e7effec34b4c85f9f4c43183e717846690eb33b25665e37700ca515edfea"
+        },
+        "nonvacuity": "Complete mutually unbiased basis families and the required arrays exist for the prime-power parameters used by the paper. Scale one is admissible for any such choices.",
+        "preparer": "site-publication-7e53eca50697055bfc3a5e6c8ca961b0e331967f",
+        "reviewer": "site-review-egDcGkSxiLMmuhUzSInWLrr2f3jcjCgHU-PrQwsdrQE",
+        "source_sha256": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d",
+        "target_digest": "fbecfd9b91b2aa72cb1dca964e1e6c650b96b6eedd2cb3d5f11e2313ed35d842"
+      },
       "source": {
         "authors": [
           "O. Liabøtrø"
@@ -34,7 +58,7 @@
         "revision": "7e53eca50697055bfc3a5e6c8ca961b0e331967f",
         "sha256": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbecfd9b91b2aa72cb1dca964e1e6c650b96b6eedd2cb3d5f11e2313ed35d842"
     }
   }
