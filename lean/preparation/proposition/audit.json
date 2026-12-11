@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At transmission length one the division gives exactly one row, and the common projector rank is one.",
+      "clause": "admissible-dimensions",
+      "conclusion": "The row count and setting count are derived locally, so the statement always uses the full number of settings in the construction.",
+      "definitions": "The Hilbert space dimension is the alphabet size raised to the transmission length. The number of settings is the product of the number of bases and the number of rows.",
+      "dependencies": "Section Seven B on page seven gives the row count and maximal setting count. The geometric series makes the division exact.",
+      "hypotheses": "The natural alphabet size exceeds two and is a prime raised to a positive exponent. The transmission length is a positive natural.",
+      "nonvacuity": "The prime three with exponent one and transmission length one satisfies the numerical hypotheses.",
+      "quantifiers": "The outer quantifiers range over every natural alphabet size and transmission length satisfying the displayed restrictions.",
+      "scope_and_credit": "Liabøtrø restricts the construction to prime-power alphabets. The nonbinary question in Section Eleven excludes the binary Pauli case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square dimension is positive, so orthonormal columns form a basis and the interbasis normalization has nonzero denominator.",
+      "clause": "complete-mutually-unbiased-bases",
+      "conclusion": "The hypotheses give a fixed complete family of mutually unbiased orthonormal bases from which all measurement operators are constructed.",
+      "definitions": "A basis is a square complex matrix whose columns are its vectors. The squared modulus of the interbasis inner product is expressed by the complex squared norm.",
+      "dependencies": "The orthogonality and unbiasedness conditions justify the overlap of projectors from different bases used in Equation Forty-Six.",
+      "hypotheses": "Within a basis the column inner product is one on the diagonal and zero off it. Between distinct bases its squared modulus is the reciprocal of dimension.",
+      "nonvacuity": "Section Seven B uses existence of complete families in prime-power dimension, and the numerical restrictions make the Hilbert dimension a prime power.",
+      "quantifiers": "A complete basis family is universally quantified. The inner conditions cover every column pair and every pair of distinct bases.",
+      "scope_and_credit": "Section Seven B specifies complete families and Section Nine C expressly discusses alternative choices of the bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At transmission length one there is one row. The distinct-row condition has empty scope, so the truncated natural exponent in Lean imposes no requirement there.",
+      "clause": "orthogonal-array",
+      "conclusion": "The hypotheses give balanced projection ranks and the required overlaps between measurements constructed in a single basis.",
+      "definitions": "The array is a function of a row and a column with values in the finite alphabet. Both sums of indicators count matching columns.",
+      "dependencies": "Section Seven B on page seven describes the ordered-pair count. Its projection ranks give the single-row condition that also covers length one.",
+      "hypotheses": "Every symbol occurs in each row with the required rank, and every prescribed symbol pair in distinct rows occurs with the stated frequency.",
+      "nonvacuity": "Liabøtrø cites existence of arrays with the maximal row count for prime-power alphabets. At length one the single row can list all symbols once.",
+      "quantifiers": "The conditions range over every row and symbol, and over every ordered pair of symbols in every pair of distinct rows.",
+      "scope_and_credit": "The arrays are those used by Liabøtrø in Equation Fifty-Four and its surrounding construction, with one array shared by every basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one case yields one setting per basis and rank-one outcome projectors. All bases remain represented at this boundary.",
+      "clause": "measurement-projectors",
+      "conclusion": "The matrices are orthogonal outcome projectors within each setting, of equal rank and summing to the identity.",
+      "definitions": "Each matrix entry sums the outer products of basis columns selected by the row and outcome, using complex conjugation in the second coordinate.",
+      "dependencies": "Equation Fifty-Four and the surrounding prose assign every array row to every basis. Pair indexing implements this assignment despite the printed flat-index divisor.",
+      "hypotheses": "The measurement definition uses the single balanced array and the orthonormal column family fixed by the preceding hypotheses.",
+      "nonvacuity": "Each outcome selects a positive number of columns since the alphabet size is positive and the transmission length is at least one.",
+      "quantifiers": "Each setting is an ordered pair of a basis index and a row index, and each setting has one projector for every alphabet symbol.",
+      "scope_and_credit": "The projectors are from the maximal-length construction in Section Seven B, with the basis family and array held fixed while the encoding is changed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mean-state scale of one is included. Positive semidefiniteness allows zero eigenvalues, which matter when an admissible radius reaches the boundary.",
+      "clause": "radial-admissibility",
+      "conclusion": "Admissibility requires positivity for every word. Trace one follows from the projection ranks and the centered form, and so positivity suffices for a density matrix.",
+      "definitions": "The mean state is the sum of the selected projectors divided by the setting count times rank. The center is the identity divided by dimension.",
+      "dependencies": "Equations Fifty-Two and Sixty-One give the mean and scaling. Equations Sixty-Three and Sixty-Four reduce admissibility to spectral bounds. Equations Sixty-Seven through Sixty-Nine give the parity consequence.",
+      "hypotheses": "The scaled state is the center plus the scale times the centered mean. The nonnegative real quadratic form is the stated positive semidefiniteness test for these Hermitian matrices.",
+      "nonvacuity": "At scale one the matrix is an average of normalized projectors and is positive semidefinite for every word of every valid fixed choice.",
+      "quantifiers": "A positive real scale is fixed before the words are quantified. For that scale the condition ranges over every word and every complex vector.",
+      "scope_and_credit": "Common scaling preserves Liabøtrø’s residue-conditioned average. The setup in Section One uses one transmitted quantum state without shared randomness or entanglement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the scales coincide, either construction gives the same baseline. The mean state supplies the baseline whenever the insphere radius gives a smaller scale.",
+      "clause": "average-state-and-insphere-baseline",
+      "conclusion": "The maximum gives the better of the two success probabilities, because the strictly positive coefficient of the scale makes success increasing in scale.",
+      "definitions": "The insphere scale is the ratio of the insphere radius to the length of the mean-state direction. The baseline is the greater of that ratio and one.",
+      "dependencies": "Taking the ratio in Equations Fifty-Six and Fifty-Seven and comparing the branches of Equations Fifty-Nine and Sixty gives the denominator used here. The factor for alphabet size minus one is misplaced in the printed Equation Fifty-Eight.",
+      "hypotheses": "The dimension and alphabet size are greater than one, and the setting count is positive, so the denominator and the radicand are positive.",
+      "nonvacuity": "The mean state is admissible and the insphere construction also yields density matrices for every word, so the greater scale is attained.",
+      "quantifiers": "The real baseline is determined after choosing the alphabet size and transmission length and applies to every word and every allowed measurement family.",
+      "scope_and_credit": "The baseline represents the two constructions presented by Liabøtrø in Section Seven C for the fixed measurement family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes equality at the baseline. A larger common scale that is admissible for all words of one family would refute the universal claim.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The target asserts that each admissible scale is at most the computed baseline. This is equivalent to asking whether the baseline worst-case success is optimal in the same radial family.",
+      "definitions": "The worst-case success is the minimum of the correct-outcome traces over words and settings. Equation Sixty-Two makes that value the same affine function for every word and setting.",
+      "dependencies": "The measured probabilities follow from the within-setting orthogonality and distinct-setting overlaps of Equation Forty-Six, as in Equations Fifty-Three and Sixty-Two.",
+      "hypotheses": "The scale is positive and its encoding is positive semidefinite for every word. The construction makes every wrong outcome equiprobable with probability strictly below chance.",
+      "nonvacuity": "At least the mean-state scale is admissible. The strictly increasing success function distinguishes a scale beyond the baseline from equality.",
+      "quantifiers": "For each admissible dimension and each fixed family satisfying the structural hypotheses, the implication applies to every positive common scale.",
+      "scope_and_credit": "Section Eleven, page thirteen, asks whether the apparent absence of improvement holds generally for larger alphabets at maximal length. The recorded question addresses the radial encoding family of Section Seven C.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dd3e7effec34b4c85f9f4c43183e717846690eb33b25665e37700ca515edfea",
+  "repository": "lean4human/L4H-20261211-221322-8A9A-RadialScalingOfMaximalLengthQuantumRandomAccessCodes",
+  "reviewer_operation": "site-review-egDcGkSxiLMmuhUzSInWLrr2f3jcjCgHU-PrQwsdrQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target contain the complete fixed-measurement radial question asked for larger alphabets at maximal length on page thirteen. Sections Seven and Eight determine its domains, projectors, states, admissibility, baseline, success criterion and parity property. The target uses a setting pair as described in the construction and the radius ratio implied by the preceding radius formulas and the succeeding success formulas. The baseline is attainable, and its optimality has the same direction as the final universal scale bound.",
+  "source_digest": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d",
+  "target_id": "proposition"
+}
