@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221322-8A9A-RadialScalingOfMaximalLengthQuantumRandomAccessCodes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each word $a=(a_{b,r})\\in[d]^{(D+1)\\times L}$ and real scale $K>0$, define the encoding matrix\n$$R_a=\\frac{1}{n d^{m-1}}\\sum_{b=1}^{D+1}\\sum_{r=1}^{L}P_{b,r,a_{b,r}},\\qquad\n\\rho_a(K)=\\frac{I_D}{D}+K\\left(R_a-\\frac{I_D}{D}\\right).$$\nUse the same $K$ for every word and call $K$ admissible when $\\rho_a(K)$ is positive semidefinite for every $a$. These matrices have trace one. Write $i=(b,r)$ for a setting. For each subset $S$ of at least two settings and each residue $J\\in[d]$, the uniform average of $\\rho_a(K)$ over all words satisfying $\\sum_{i\\in S}a_i\\equiv J\\pmod d$ is $I_D/D$. Thus the encoding is parity-oblivious in Liabøtrø’s sense. Each wrong outcome has probability $(1-K/n)/d<1/d$, and the worst-case probability of a correct outcome, over all words and settings, is\n$$p(K)=\\min_{a,b,r}\\operatorname{Tr}\\bigl(\\rho_a(K)P_{b,r,a_{b,r}}\\bigr)=\\frac{1+K(d-1)/n}{d}.$$\n\nThe better of the average-state and insphere constructions gives the baseline scale\n$$K_0=\\max\\left\\{1,\\sqrt{\\frac{n}{(d-1)(D-1)}}\\right\\}.$$\nFor every allowed $d,m$ and every fixed choice of the bases and array, is $p(K_0)$ optimal under radial scaling? In terms of the scale, must every admissible $K$ satisfy $K\\le K_0$?",
+          "title": "Can radial scaling improve Liabøtrø’s nonbinary maximal-length quantum random access codes?",
+          "value": "Determines whether the baseline worst-case success probability can be improved by radial rescaling in the maximal-length construction."
+        },
+        "zh": {
+          "statement": "对每个输入词 $a=(a_{b,r})\\in[d]^{(D+1)\\times L}$ 及正实数缩放因子 $K>0$，定义编码矩阵\n$$R_a=\\frac{1}{n d^{m-1}}\\sum_{b=1}^{D+1}\\sum_{r=1}^{L}P_{b,r,a_{b,r}},\\qquad\n\\rho_a(K)=\\frac{I_D}{D}+K\\left(R_a-\\frac{I_D}{D}\\right).$$\n所有输入词共用同一个 $K$。若对每个 $a$，$\\rho_a(K)$ 均为半正定矩阵，则称 $K$ 可行。这些矩阵的迹均为一。以 $i=(b,r)$ 表示测量设置。对每个至少含两个设置的子集 $S$ 和每个余数 $J\\in[d]$，对满足 $\\sum_{i\\in S}a_i\\equiv J\\pmod d$ 的全部输入词均匀平均，所得的 $\\rho_a(K)$ 平均值均为 $I_D/D$。因此，编码满足 Liabøtrø 定义的奇偶无知性。每个错误结果的概率为 $(1-K/n)/d<1/d$。在所有输入词和测量设置上，正确结果的最坏情形成功概率为\n$$p(K)=\\min_{a,b,r}\\operatorname{Tr}\\bigl(\\rho_a(K)P_{b,r,a_{b,r}}\\bigr)=\\frac{1+K(d-1)/n}{d}.$$\n\n取平均态构造和内切球构造中成功概率较高者，得到基准缩放因子\n$$K_0=\\max\\left\\{1,\\sqrt{\\frac{n}{(d-1)(D-1)}}\\right\\}.$$\n对于所有允许的 $d,m$，以及每一种固定的基族和阵列选择，$p(K_0)$ 是否为径向缩放所能达到的最优成功概率？换言之，是否所有可行的 $K$ 均满足 $K\\le K_0$？",
+          "title": "径向缩放能否改进 Liabøtrø 的非二元最大长度量子随机存取码？",
+          "value": "判定在最大长度构造中，径向缩放能否提高基准最坏情形成功概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "O. Liabøtrø"
+        ],
+        "locator": "Section Eleven, printed page thirteen, the paragraph discussing maximal-length codes for larger alphabets near the end of Discussion and Outlook.",
+        "path": "README.md",
+        "prior_credit": "Liabøtrø posed the general maximal-length improvement question and reported finite numerical observations in Section Nine, subsection C.",
+        "revision": "7e53eca50697055bfc3a5e6c8ca961b0e331967f",
+        "sha256": "8f335e545efcf05fec3f2c1088894c22d109aa5081e6fad2106b57f6fc602c6d"
+      },
+      "state": "preparing",
+      "target_digest": "fbecfd9b91b2aa72cb1dca964e1e6c650b96b6eedd2cb3d5f11e2313ed35d842"
+    }
+  }
 }
